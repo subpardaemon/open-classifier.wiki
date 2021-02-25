@@ -10,7 +10,7 @@ A simple container to manage pytorch-based document label-making supporting sing
 
 # Jobs and job classes
 
-Job classes are separate trained models, ie. `commons_resources_spam` or `commons_resources_autotags`. Whether a job class supports single or multiple labeling is decided by a `S` prefix for single label per document or `M` for multiple labels per document. This prefix precedes the job class name immediately, ie. `Scommons_resources_spam` means it can have only one label per document.
+Job classes are separate trained models, ie. `commons_resources_spam` or `commons_resources_autotags`.
 
 Jobs are separate jobs that either train the job class or analyse documents in it. They can be anything as long as they are unique. A simple `YYYYmmDDHHmmSS` format or a Unix epochal timestamp is adequate.
 
@@ -53,7 +53,7 @@ Processing files have the structure:
 
 Output files are UTF8-encoded JSON lines files.
 
-Classification job output files have the following structure: `{"docId":"<id>","dominant":"<label-with-highest-score>","labels":[{"name":"<label>","score":<score>}[,...]]}`. `<score>` is a float between 0 and 1.
+Classification job output files have the following structure: `{"docId":"<id>","label":"<label-with-highest-score>","score":<score>}`. `<score>` is a float between 0 and 1.
 
 Training job output files have whatever structure pytorch spews.
 
